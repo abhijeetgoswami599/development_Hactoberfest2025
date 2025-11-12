@@ -1,0 +1,13 @@
+import collections
+
+class Solution:
+    def findLHS(self, nums: list[int]) -> int:
+        ans = 0
+        count = collections.Counter(nums)  # Create a frequency map of the numbers
+
+        for num, freq in count.items():
+            # Check if num + 1 exists in the frequency map
+            if num + 1 in count:
+                # If it exists, calculate the combined frequency and update the maximum length
+                ans = max(ans, freq + count[num + 1])
+        return ans
